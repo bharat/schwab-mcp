@@ -16,7 +16,7 @@ jobs:
   mutation:
     name: Weekly mutation campaign
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:
@@ -41,11 +41,11 @@ jobs:
 
       - name: Run mutmut
         id: mutate
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: |
           set -o pipefail
           mkdir -p reports
-          uv run --locked --no-sync mutmut run --max-children 2 2>&1 | tee reports/mutmut-run.log
+          uv run --locked --no-sync mutmut run --max-children 4 2>&1 | tee reports/mutmut-run.log
 
       - name: Collect mutation report
         if: ${{ always() }}
